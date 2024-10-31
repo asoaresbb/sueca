@@ -12,6 +12,7 @@ if __name__ == "__main__":
     jogador3 = Jogador(nome="Mariana", mao=jogo.distribui(10))
     jogador4 = Jogador(nome="Bruno", mao=jogo.distribui(10))
     print("Baralho foi distribuído e jogadores ordenaram a mão.\n")
+    print("Trunfo: " + jogo.trunfo)
 
     print("Eis as rondas:\n")
 
@@ -20,13 +21,12 @@ if __name__ == "__main__":
         i=i+1
         print("-------------------------------")
         vaza: Vaza = {}
-        vaza[jogador1] = jogador1.joga(jogo._trunfo, vaza)
-        vaza[jogador2] = jogador2.joga(jogo._trunfo, vaza)
-        vaza[jogador3] = jogador3.joga(jogo._trunfo, vaza)
-        vaza[jogador4] = jogador4.joga(jogo._trunfo, vaza)
+        vaza[jogador1] = jogador1.joga(jogo.trunfo, vaza)
+        vaza[jogador2] = jogador2.joga(jogo.trunfo, vaza)
+        vaza[jogador3] = jogador3.joga(jogo.trunfo, vaza)
+        vaza[jogador4] = jogador4.joga(jogo.trunfo, vaza)
         print(f"Vaza {i}: {vaza}")
-        vencedor_da_vaza = jogo.obtem_vencedor(vaza)
-        print(f"Vencedor: {vencedor_da_vaza}")
+        jogo.regista_vaza(vaza)
 
-    print("\nTrunfo: " + jogo._trunfo)
-
+    print("============================")
+    print(jogo)
