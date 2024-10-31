@@ -11,3 +11,8 @@ class Jogador:
         assert len(self.mao) > 0, "não tenho mais cartas"
         return self.mao.pop()
 
+    def __hash__(self) -> str:
+        return hash(self.nome)
+
+    def __repr__(self) -> str:
+        return self.nome

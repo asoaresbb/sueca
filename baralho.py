@@ -3,7 +3,7 @@ import random
 
 from jogador import Jogador
 
-type Vaza = map[Jogador, Carta]
+Vaza = dict[Jogador, Carta]
 
 class Baralho:
     _cartas: list[Carta]
